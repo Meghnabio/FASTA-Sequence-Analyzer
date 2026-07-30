@@ -1,0 +1,2 @@
+Motif: ATG
+Positions: [1]

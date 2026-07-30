@@ -1,0 +1,13 @@
+Sequence Name: >Human DNA Sample
+DNA Sequence: ATGGCGTACCGTTAGCTAGCTAGCGGATCGATCGATCGATCGATCG
+Sequence Length: 46
+
+Nucleotide Count
+-----------------
+A: 10
+T: 11
+G: 14
+C: 11
+
+GC Content: 54.35%AT Content: 45.65%
+GC Skew: 0.12
