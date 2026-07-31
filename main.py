@@ -1,151 +1,55 @@
-from Bio.Seq import Seq
-import matplotlib.pyplot as plt
+"""
+test_transformations.py
+--------------------------
+Known-answer tests for transcription, reverse complement, and translation.
+"""
 
-try:
-    filename = input("Enter the FASTA file name: ")
-    
-    file = open(filename, "r")
-except FileNotFoundError:
-    print("File not found!")
-    exit()
+import sys
+from pathlib import Path
 
-# Read all lines
-lines = file.readlines()
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-# Header
-header = lines[0].strip()
+from transformations import transcribe, reverse_complement, translate
 
-# DNA Sequence
-sequence = lines[1].strip()
 
-print("Sequence Name:", header)
-print("DNA Sequence:", sequence)
-print("Length:", len(sequence))
+def test_transcribe_replaces_t_with_u():
+    assert transcribe("ATGC") == "AUGC"
 
-file.close()
-# count each nucleotide
 
-A = sequence.count("A")
-T = sequence.count("T")
-G = sequence.count("G")
-C = sequence.count("C")
+def test_reverse_complement_simple():
+    assert reverse_complement("ATGC") == "GCAT"
 
-print("Nucleotide Counts:")
-print("A:", A)
-print("T:", T)
-print("G:", G)
-print("C:", C)
-GC_content = (G + C) / len(sequence) * 100
-print("GC Content: {:.2f}%".format(GC_content))
-# Save results to a text file
 
-output = open("results/output.txt", "w")
+def test_reverse_complement_is_its_own_inverse():
+    seq = "ACGGTTCAGA"
+    assert reverse_complement(reverse_complement(seq)) == seq
 
-output.write(f"Sequence Name: {header}\n")
-output.write(f"DNA Sequence: {sequence}\n")
-output.write(f"Sequence Length: {len(sequence)}\n\n")
 
-output.write("Nucleotide Count\n")
-output.write("-----------------\n")
-output.write(f"A: {A}\n")
-output.write(f"T: {T}\n")
-output.write(f"G: {G}\n")
-output.write(f"C: {C}\n\n")
+def test_reverse_complement_handles_ambiguous_base():
+    # A hand-written A/T/G/C-only dictionary lookup would raise a
+    # KeyError here. Bio.Seq knows the full IUPAC ambiguity alphabet
+    # (N complements to N), so this must not crash.
+    assert reverse_complement("ATGN") == "NCAT"
 
-output.write(f"GC Content: {GC_content:.2f}%")
-AT_content = (A + T) / len(sequence) * 100
-gc_skew = (G - C) / (G + C) if (G + C) != 0 else 0
 
-print("AT Content: {:.2f}%".format(AT_content))
-print("GC Skew: {:.2f}".format(gc_skew))
+def test_translate_standard_table_stops_at_stop_codon():
+    # ATG AAA TAA = Met-Lys-STOP
+    assert translate("ATGAAATAA", table=1) == "MK"
 
-output.write(f"AT Content: {AT_content:.2f}%\n")
-output.write(f"GC Skew: {gc_skew:.2f}\n")
 
-print("\nResults saved to output.txt")
-output.close()
-# DNA to RNA transcription
-rna_sequence = sequence.replace("T", "U")
-print("RNA Sequence:", rna_sequence)
-output_rna = open("results/rna_output.txt", "w")
-output_rna.write(f"RNA Sequence: {rna_sequence}\n")
-output_rna.close()
-print("RNA sequence saved to rna_output.txt")
-# Reverse Complement
+def test_translate_bacterial_table_gtg_start_is_methionine():
+    # A GTG start codon in the bacterial table (11) must translate to M,
+    # not Val (V) - this is the real bug documented in the README and in
+    # the sister DNA-Analyzer-v2 project.
+    # GTG AAA TAA, using cds=True to trigger the alternative-start rule.
+    assert translate("GTGAAATAA", table=11, cds=True) == "MK"
 
-complement = {
-    "A": "T",
-    "T": "A",
-    "G": "C",
-    "C": "G"
-}
 
-reverse_complement = ""
-
-for base in sequence:
-    reverse_complement += complement[base]
-
-reverse_complement = reverse_complement[::-1]
-
-print("\nReverse Complement:")
-print(reverse_complement)
-output_reverse = open("results/reverse_complement.txt", "w")
-
-output_reverse.write(reverse_complement)
-
-output_reverse.close()
-
-print("Reverse Complement saved to reverse_complement.txt")
-# DNA to Protein Translation
-dna_seq = Seq(sequence)
-protein_seq = dna_seq.translate()
-print("\nProtein Sequence:")
-print(protein_seq)
-protein_output = open("results/protein_output.txt", "w")
-protein_output.write(f"Protein Sequence: {protein_seq}\n")
-protein_output.close()
-print("Protein sequence saved to protein_output.txt")
-# Motif Search
-motif = input("\nEnter motif to search (e.g. ATG): ").upper()
-
-positions = []
-
-for i in range(len(sequence) - len(motif) + 1):
-    if sequence[i:i+len(motif)] == motif:
-        positions.append(i + 1)   # +1 for biological numbering
-
-if positions:
-    print(f"Motif '{motif}' found at positions: {positions}")
-
-    motif_file = open("results/motif_output.txt", "w")
-    motif_file.write(f"Motif: {motif}\n")
-    motif_file.write(f"Positions: {positions}\n")
-    motif_file.close()
-
-    print("Motif results saved to motif_output.txt")
-
-else:
-    print(f"Motif '{motif}' not found.")
-    # ==========================
-# NUCLEOTIDE PIE CHART
-# ==========================
-
-labels = ["A", "T", "G", "C"]
-sizes = [A, T, G, C]
-
-plt.figure(figsize=(6, 6))
-plt.pie(
-    sizes,
-    labels=labels,
-    autopct="%1.1f%%",
-    startangle=90
-)
-
-plt.title("Nucleotide Composition")
-plt.axis("equal")
-
-plt.savefig("images/nucleotide-pie-chart.png")
-
-plt.show()
-
-print("Pie chart saved to images/nucleotide-pie-chart.png")
+if __name__ == "__main__":
+    tests = [obj for name, obj in list(globals().items()) if name.startswith("test_")]
+    passed = 0
+    for test in tests:
+        test()
+        passed += 1
+        print(f"PASS: {test.__name__}")
+    print(f"\n{passed}/{len(tests)} tests passed.")

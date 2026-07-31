@@ -1,121 +1,71 @@
-# 🧬 FASTA Sequence Analyzer
+"""
+test_sequence_stats.py
+-------------------------
+Known-answer tests: sequences short enough to compute the expected
+result by hand, so a passing test actually means something.
 
-## Overview
-A Python-based bioinformatics application that analyzes DNA sequences stored in FASTA format. The project uses Biopython and Matplotlib to perform sequence analysis and generate graphical visualizations.
+Run with:
+    python -m pytest tests/
+or, without pytest installed:
+    python tests/test_sequence_stats.py
+"""
 
-## Features
+import sys
+from pathlib import Path
 
-- Read FASTA files
-- Calculate sequence length
-- Count A, T, G and C nucleotides
-- Calculate GC Content
-- Calculate AT Content
-- Calculate GC Skew
-- DNA to RNA Transcription
-- Reverse Complement Generation
-- DNA to Protein Translation using Biopython
-- DNA Motif Search
-- Export analysis results to text files
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-## Technologies Used
-
-- Python
-- Biopython
-- Matplotlib
-- Git
-- GitHub
-
-## Project Structure
-
-```text
-FASTA-Sequence-Analyzer/
-│
-├── main.py
-├── sample.fasta
-├── requirements.txt
-├── README.md
-```
-
-## Installation
-
-```bash
-git clone https://github.com/Meghnabio/FASTA-Sequence-Analyzer.git
-
-cd FASTA-Sequence-Analyzer
-
-pip install -r requirements.txt
-
-python main.py
+from sequence_stats import nucleotide_counts, gc_content, at_content, gc_skew
 
 
-## Run the Project
-
-```bash
-python main.py
-```
-
-The program asks for:
-
-- FASTA filename
-- DNA motif to search
-
-It then performs the complete sequence analysis and generates output files.
-
-## Version History
-
-### v1.3.0
-- Added nucleotide composition pie chart
-- Improved project documentation
-- Added MIT License
-- Added requirements.txt
-
-### v1.2.0
-- Added protein translation
-- Added motif search
-
-### v1.1.0
-- Added GC Content
-- Added nucleotide counts
-
-### v1.0.0
-- Initial FASTA sequence reader
-
-## Future Improvements
-
-- Graphical User Interface (GUI)
-- Support for multiple FASTA sequences
-- Sequence alignment
-- Codon usage analysis
-- Restriction enzyme analysis
-- Interactive visualization
-
-## Skills Demonstrated
-
-- Python Programming
-- Bioinformatics
-- File Handling
-- Biological Sequence Analysis
-- Biopython
-- Problem Solving
-- GitHub
-- Git
-- Scientific Computing
-
-## Author
-
-**Meghna**
-
-B.Sc. Life Sciences | Aspiring Computational Biologist | Learning AI for Healthcare
-## 📸 Example Output
-
-### Terminal Output
-
-<img width="615" height="645" alt="terminal-output" src="https://github.com/user-attachments/assets/f5b2d0f2-eb29-4821-a6fc-c66bf44bfec9" />
-
-## 📊 Nucleotide Composition
-
-<img width="600" height="600" alt="nucleotide-pie-chart" src="https://github.com/user-attachments/assets/61ac09be-3cdd-4a0a-8066-b1fb0f6998be" />
+def test_nucleotide_counts_simple():
+    counts = nucleotide_counts("AATTGGCC")
+    assert counts == {"A": 2, "T": 2, "G": 2, "C": 2, "other": 0}
 
 
-The following pie chart shows the percentage of each nucleotide present in the DNA sequence.
+def test_nucleotide_counts_ambiguous_base_not_dropped():
+    # Real sequences sometimes contain N or other IUPAC ambiguity codes -
+    # these must be counted, not silently ignored or mis-bucketed.
+    counts = nucleotide_counts("AATTNNGGCC")
+    assert counts["other"] == 2
+    assert counts["A"] == 2 and counts["T"] == 2
 
+
+def test_gc_content_all_gc():
+    assert gc_content("GGCC") == 100.0
+
+
+def test_gc_content_all_at():
+    assert gc_content("AATT") == 0.0
+
+
+def test_gc_content_half():
+    assert gc_content("AATTGGCC") == 50.0
+
+
+def test_gc_content_empty_sequence_does_not_crash():
+    assert gc_content("") == 0.0
+
+
+def test_at_content_complements_gc_content():
+    seq = "AATTGGCCGG"
+    assert round(gc_content(seq) + at_content(seq), 6) == 100.0
+
+
+def test_gc_skew_more_g_than_c():
+    # 3 G, 1 C -> (3-1)/(3+1) = 0.5
+    assert gc_skew("GGGCA") == 0.5
+
+
+def test_gc_skew_no_gc_returns_zero_not_error():
+    assert gc_skew("AATTAA") == 0.0
+
+
+if __name__ == "__main__":
+    tests = [obj for name, obj in list(globals().items()) if name.startswith("test_")]
+    passed = 0
+    for test in tests:
+        test()
+        passed += 1
+        print(f"PASS: {test.__name__}")
+    print(f"\n{passed}/{len(tests)} tests passed.")
