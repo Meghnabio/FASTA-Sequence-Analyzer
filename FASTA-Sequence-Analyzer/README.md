@@ -83,3 +83,8 @@ B.Sc. Life Sciences | Aspiring Computational Biologist | Learning AI for Healthc
 ### Terminal Output
 
 ![Terminal Output](images/terminal-output.png)
+## 📊 Nucleotide Composition
+
+The following pie chart shows the percentage of each nucleotide present in the DNA sequence.
+
+![Pie Chart](images/nucleotide-pie-chart.png)

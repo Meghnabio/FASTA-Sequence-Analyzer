@@ -1,10 +1,9 @@
 from Bio.Seq import Seq
-# Open the FASTA file
-try:
-    import os
-    filename = input("Enter the FASTA file name: ")
+import matplotlib.pyplot as plt
 
-    print("Current folder:", os.getcwd())
+try:
+    filename = input("Enter the FASTA file name: ")
+    
     file = open(filename, "r")
 except FileNotFoundError:
     print("File not found!")
@@ -40,7 +39,7 @@ GC_content = (G + C) / len(sequence) * 100
 print("GC Content: {:.2f}%".format(GC_content))
 # Save results to a text file
 
-output = open("output.txt", "w")
+output = open("results/output.txt", "w")
 
 output.write(f"Sequence Name: {header}\n")
 output.write(f"DNA Sequence: {sequence}\n")
@@ -68,7 +67,7 @@ output.close()
 # DNA to RNA transcription
 rna_sequence = sequence.replace("T", "U")
 print("RNA Sequence:", rna_sequence)
-output_rna = open("rna_output.txt", "w")
+output_rna = open("results/rna_output.txt", "w")
 output_rna.write(f"RNA Sequence: {rna_sequence}\n")
 output_rna.close()
 print("RNA sequence saved to rna_output.txt")
@@ -90,7 +89,7 @@ reverse_complement = reverse_complement[::-1]
 
 print("\nReverse Complement:")
 print(reverse_complement)
-output_reverse = open("reverse_complement.txt", "w")
+output_reverse = open("results/reverse_complement.txt", "w")
 
 output_reverse.write(reverse_complement)
 
@@ -102,7 +101,7 @@ dna_seq = Seq(sequence)
 protein_seq = dna_seq.translate()
 print("\nProtein Sequence:")
 print(protein_seq)
-protein_output = open("protein_output.txt", "w")
+protein_output = open("results/protein_output.txt", "w")
 protein_output.write(f"Protein Sequence: {protein_seq}\n")
 protein_output.close()
 print("Protein sequence saved to protein_output.txt")
@@ -118,7 +117,7 @@ for i in range(len(sequence) - len(motif) + 1):
 if positions:
     print(f"Motif '{motif}' found at positions: {positions}")
 
-    motif_file = open("motif_output.txt", "w")
+    motif_file = open("results/motif_output.txt", "w")
     motif_file.write(f"Motif: {motif}\n")
     motif_file.write(f"Positions: {positions}\n")
     motif_file.close()
@@ -127,3 +126,26 @@ if positions:
 
 else:
     print(f"Motif '{motif}' not found.")
+    # ==========================
+# NUCLEOTIDE PIE CHART
+# ==========================
+
+labels = ["A", "T", "G", "C"]
+sizes = [A, T, G, C]
+
+plt.figure(figsize=(6, 6))
+plt.pie(
+    sizes,
+    labels=labels,
+    autopct="%1.1f%%",
+    startangle=90
+)
+
+plt.title("Nucleotide Composition")
+plt.axis("equal")
+
+plt.savefig("images/nucleotide-pie-chart.png")
+
+plt.show()
+
+print("Pie chart saved to images/nucleotide-pie-chart.png")
