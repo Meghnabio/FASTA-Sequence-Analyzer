@@ -1,8 +1,7 @@
 # 🧬 FASTA Sequence Analyzer
 
 ## Overview
-
-FASTA Sequence Analyzer is a Python-based bioinformatics application developed to analyze DNA sequences stored in FASTA format. The project performs multiple sequence analyses commonly used in computational biology and molecular biology.
+A Python-based bioinformatics application that analyzes DNA sequences stored in FASTA format. The project uses Biopython and Matplotlib to perform sequence analysis and generate graphical visualizations.
 
 ## Features
 
@@ -36,10 +35,14 @@ FASTA-Sequence-Analyzer/
 
 ## Installation
 
-Install Biopython:
-
 ```bash
-pip install biopython
+git clone YOUR_GITHUB_LINK
+
+cd FASTA-Sequence-Analyzer
+
+pip install -r requirements.txt
+
+python main.py
 ```
 
 ## Run the Project
@@ -54,6 +57,23 @@ The program asks for:
 - DNA motif to search
 
 It then performs the complete sequence analysis and generates output files.
+
+## Version History
+v1.3
+
+Added pie chart
+
+v1.2
+
+Protein Translation
+
+v1.1
+
+GC Content
+
+v1.0
+
+Initial Release
 
 ## Future Improvements
 
