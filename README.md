@@ -72,6 +72,28 @@ EcoRI restriction site) finds a real match at position 460 of the
 `orf4` transposase gene — a genuine restriction site, useful to know if
 this DNA were ever being cloned with EcoRI.
 
+## Visualisations
+
+![GC content across all 10 real genes](outputs/gc_comparison.png)
+
+*GC content compared across every gene in the batch — `pim` and `pst` stand
+out as noticeably more AT-rich than the rest.*
+
+![Nucleotide composition of pla](outputs/pla_composition.png)
+
+*Composition of `pla`, the virulence gene — full breakdown for every gene
+is generated in `outputs/` when you run `main.py`.*
+
+## Skills Demonstrated
+
+- Python programming (modular, tested code — not a single script)
+- Biopython (SeqIO, Seq, genetic code tables, GenBank parsing)
+- Unit testing (pytest, known-answer test design)
+- Command-line tool design (argparse)
+- Real biological dataset handling (NCBI/GenBank data, multi-record FASTA)
+- Data visualisation (matplotlib)
+- Debugging and validating a real, subtle bug (genetic code table selection)
+
 ## Project structure
 
 ```
