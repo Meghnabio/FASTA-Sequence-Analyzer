@@ -1,6 +1,10 @@
 from Bio.Seq import Seq
 # Open the FASTA file
 try:
+    import os
+    filename = input("Enter the FASTA file name: ")
+
+    print("Current folder:", os.getcwd())
     file = open(filename, "r")
 except FileNotFoundError:
     print("File not found!")

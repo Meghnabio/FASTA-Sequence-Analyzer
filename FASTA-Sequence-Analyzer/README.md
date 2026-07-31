@@ -78,3 +78,8 @@ It then performs the complete sequence analysis and generates output files.
 **Meghna**
 
 B.Sc. Life Sciences | Aspiring Computational Biologist | Learning AI for Healthcare
+## 📸 Example Output
+
+### Terminal Output
+
+![Terminal Output](images/terminal-output.png)
