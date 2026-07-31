@@ -21,6 +21,9 @@ A Python-based bioinformatics application that analyzes DNA sequences stored in 
 
 - Python
 - Biopython
+- Matplotlib
+- Git
+- GitHub
 
 ## Project Structure
 
@@ -36,14 +39,14 @@ FASTA-Sequence-Analyzer/
 ## Installation
 
 ```bash
-git clone YOUR_GITHUB_LINK
+git clone https://github.com/Meghnabio/FASTA-Sequence-Analyzer.git
 
 cd FASTA-Sequence-Analyzer
 
 pip install -r requirements.txt
 
 python main.py
-```
+
 
 ## Run the Project
 
@@ -59,21 +62,23 @@ The program asks for:
 It then performs the complete sequence analysis and generates output files.
 
 ## Version History
-v1.3
 
-Added pie chart
+### v1.3.0
+- Added nucleotide composition pie chart
+- Improved project documentation
+- Added MIT License
+- Added requirements.txt
 
-v1.2
+### v1.2.0
+- Added protein translation
+- Added motif search
 
-Protein Translation
+### v1.1.0
+- Added GC Content
+- Added nucleotide counts
 
-v1.1
-
-GC Content
-
-v1.0
-
-Initial Release
+### v1.0.0
+- Initial FASTA sequence reader
 
 ## Future Improvements
 
@@ -92,6 +97,9 @@ Initial Release
 - Biological Sequence Analysis
 - Biopython
 - Problem Solving
+- GitHub
+- Git
+- Scientific Computing
 
 ## Author
 
